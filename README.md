@@ -72,15 +72,6 @@ See [SPEC.md](SPEC.md) for the full behavior specification. In short, both skill
 - keep only your latest version when you correct yourself,
 - answer in the language you wrote in.
 
-## Contributing
-
-See [AGENTS.md](AGENTS.md). Work happens on `dev`; `main` is protected and only updated via
-pull requests. Commits must not list an AI as co-author — enable the local guard with:
-
-```bash
-git config core.hooksPath .githooks
-```
-
 ## License
 
 [MIT](LICENSE)
