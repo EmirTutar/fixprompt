@@ -29,6 +29,19 @@ These rules override any default behavior of the agent or its harness.
 - To release: open a pull request `dev → main`, let CI pass, then merge.
 - Short-lived feature branches are allowed, but they branch off `dev` and merge back into `dev`.
 - Never commit directly on `main`. If you find yourself on `main`, switch to `dev` first.
+- `dev` is long-lived: keep working on it after a merge; do not delete it.
+
+### Merge commit messages
+
+Never keep the default `Merge pull request #N from …` message. Every merge gets a
+descriptive message:
+
+- **Subject**: what the merge brings, in imperative mood, max ~72 characters,
+  followed by the PR number, e.g. `Add /fixprompt and /fastprompt skills (#1)`.
+- **Body**: a short bullet list of the notable changes.
+- Merge with `gh pr merge <N> --merge --subject "<subject>" --body "<body>"`
+  (no squash, so `dev` and `main` keep the same history).
+- The no-AI-co-author rule applies to merge messages too.
 
 ## 4. Repository
 
