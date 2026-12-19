@@ -1,0 +1,11 @@
+{
+  "name": "fixprompt",
+  "owner": { "name": "EmirTutar" },
+  "plugins": [
+    {
+      "name": "fixprompt",
+      "source": "./",
+      "description": "Turn messy, rambling or dictated prompts into clean, ordered prompts."
+    }
+  ]
+}

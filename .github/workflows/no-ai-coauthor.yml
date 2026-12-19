@@ -1,0 +1,33 @@
+name: no-ai-coauthor
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reject AI co-author trailers and attribution footers
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          elif [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            RANGE="${{ github.sha }}"
+          else
+            RANGE="${{ github.event.before }}..${{ github.sha }}"
+          fi
+          PATTERN='(co-authored-by:.*(claude|anthropic|openai|chatgpt|gpt|copilot|codex|cursor|gemini|\[bot\]|noreply@anthropic\.com))|generated with \[?claude|🤖 generated'
+          BAD=$(git log --format='%H%n%B' "$RANGE" | grep -iE "$PATTERN" || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::AI co-author / attribution lines are not allowed (see AGENTS.md):"
+            echo "$BAD"
+            exit 1
+          fi
+          echo "OK: no AI co-author lines found."
