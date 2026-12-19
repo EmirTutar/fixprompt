@@ -1,0 +1,10 @@
+#!/bin/sh
+# Reject commits that list an AI as co-author or carry AI attribution footers.
+# Enable with: git config core.hooksPath .githooks
+PATTERN='(co-authored-by:.*(claude|anthropic|openai|chatgpt|gpt|copilot|codex|cursor|gemini|\[bot\]|noreply@anthropic\.com))|generated with \[?claude|🤖 generated'
+if grep -iqE "$PATTERN" "$1"; then
+  echo "commit-msg: AI co-author / attribution lines are not allowed (see AGENTS.md)." >&2
+  grep -inE "$PATTERN" "$1" >&2
+  exit 1
+fi
+exit 0

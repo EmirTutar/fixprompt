@@ -1,0 +1,10 @@
+{
+  "name": "fixprompt",
+  "version": "1.0.0",
+  "description": "Turn messy, rambling or dictated prompts into clean, ordered prompts. /fixprompt asks and waits for confirmation; /fastprompt runs immediately.",
+  "author": { "name": "EmirTutar" },
+  "homepage": "https://github.com/EmirTutar/fixprompt",
+  "repository": "https://github.com/EmirTutar/fixprompt",
+  "license": "MIT",
+  "keywords": ["prompt", "prompt-engineering", "dictation", "skills"]
+}
