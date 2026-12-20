@@ -2,7 +2,7 @@
 # Build one ZIP per skill in dist/ for upload in claude.ai (Settings -> Capabilities -> Skills).
 # Source is skills/<name>/; Claude-Code-only frontmatter keys are removed from SKILL.md.
 set -eu
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$ROOT/dist"

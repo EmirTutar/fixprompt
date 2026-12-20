@@ -83,7 +83,7 @@ actions with unclear target), `/fastprompt` stops and recommends `/fixprompt` in
 
 - Repository is public on GitHub, MIT-licensed.
 - Install options:
-  1. Script: `install.ps1` (Windows) / `install.sh` (macOS, Linux) copies `skills/*` into
+  1. Script: `scripts/install.ps1` (Windows) / `scripts/install.sh` (macOS, Linux) copies `skills/*` into
      `~/.claude/skills/`, making `/fixprompt` and `/fastprompt` available in every project.
   2. Plugin: `/plugin marketplace add <owner>/fixprompt` then `/plugin install fixprompt`.
   3. claude.ai: upload the ZIPs built by the packaging script (see "claude.ai").
@@ -104,7 +104,7 @@ clipboard. Claude decides on its own when to load a skill, based on its descript
 - **Fallbacks.** Without `AskUserQuestion`, questions and options are a short numbered list /
   one line of options. Without a shell, **Copy** points to the copy button of the code block
   instead of writing to the clipboard. Answers like "ja", "go", "send it" count as **Send**.
-- **Packaging.** `package-claude-ai.ps1` / `package-claude-ai.sh` build one ZIP per skill in
+- **Packaging.** `scripts/package-claude-ai.ps1` / `scripts/package-claude-ai.sh` build one ZIP per skill in
   `dist/` (not committed), each containing `<skill>/SKILL.md`. They remove the Claude-Code-only
   frontmatter keys (`argument-hint`, `disable-model-invocation`) so claude.ai sees only `name`
   and `description`. Upload in claude.ai under Settings → Capabilities → Skills.

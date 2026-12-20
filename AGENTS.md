@@ -52,22 +52,29 @@ descriptive message:
 ## 5. Project layout
 
 ```
+.claude-plugin/              # plugin + marketplace manifests (install via /plugin)
+.githooks/commit-msg         # local guard against AI co-author trailers
+.github/workflows/           # CI guard against AI co-author trailers
+docs/SPEC.md                 # behavior specification — the source of truth
+scripts/
+  install.ps1 / install.sh   # copy skills into ~/.claude/skills
+  package-claude-ai.ps1 / .sh  # build claude.ai upload ZIPs into dist/ (git-ignored)
 skills/
-  fixprompt/SKILL.md     # /fixprompt — improve, clarify, confirm, then run
-  fastprompt/SKILL.md    # /fastprompt — improve and run immediately
-                         # (one file per skill, used by Claude Code and claude.ai)
-.claude-plugin/          # plugin + marketplace manifests (install via /plugin)
-install.ps1 / install.sh # copy skills into ~/.claude/skills
-package-claude-ai.ps1 / package-claude-ai.sh  # build claude.ai upload ZIPs into dist/
-.githooks/commit-msg     # local guard against AI co-author trailers
-.github/workflows/       # CI guard against AI co-author trailers
-SPEC.md                  # behavior specification — the source of truth
+  fixprompt/SKILL.md         # /fixprompt — improve, clarify, confirm, then run
+  fastprompt/SKILL.md        # /fastprompt — improve and run immediately
+                             # (one file per skill, used by Claude Code and claude.ai)
+AGENTS.md                    # this file — the only agent rules file (no CLAUDE.md;
+                             # Claude Code reads AGENTS.md directly)
+LICENSE · README.md
 ```
+
+- `skills/` and `.claude-plugin/` must stay at the repository root (Claude Code plugin format).
+- Do not add a `CLAUDE.md` or other agent-specific rules files; put all rules here.
 
 ## 6. Working on the skills
 
-- `SPEC.md` is the source of truth for behavior. Change the spec first, then the skill.
+- `docs/SPEC.md` is the source of truth for behavior. Change the spec first, then the skill.
 - Keep each `SKILL.md` short and imperative; it is a prompt, not documentation.
 - After editing a skill, re-run the install script and test it in a fresh Claude Code session.
 - Each `SKILL.md` must work in Claude Code and in claude.ai: no `$ARGUMENTS`, and any Claude Code
-  feature (tools, shell) needs a chat fallback. Re-run `package-claude-ai` to test in claude.ai.
+  feature (tools, shell) needs a chat fallback. Re-run `scripts/package-claude-ai` to test in claude.ai.
