@@ -1,17 +1,18 @@
 ---
 name: fastprompt
-description: Quickly clean up a rough prompt and run it immediately, without questions or confirmation. For simple tasks. Use when the user types /fastprompt followed by raw text.
+description: Quickly clean up a rough prompt and run it immediately, without questions. Use ONLY when the user's message starts with /fastprompt or fastprompt.
 argument-hint: <your raw prompt>
 disable-model-invocation: true
 ---
 
-# /fastprompt
+# fastprompt
 
-The user's raw prompt:
+## The raw prompt
 
-<raw_prompt>
-$ARGUMENTS
-</raw_prompt>
+- **Claude Code:** the text the user typed after `/fastprompt` (the command arguments).
+- **Chat (claude.ai):** use this skill only if the user's message **starts with** `fastprompt`
+  (any case, optionally `/fastprompt` and/or followed by `:`). The raw prompt is everything after
+  that keyword. If the word only appears later in the message, ignore this skill.
 
 If the raw prompt is empty, ask the user for it and stop.
 
@@ -33,9 +34,9 @@ what is being executed. No other commentary.
 
 ## Step 3 — Run
 
-Immediately carry out the improved prompt as if the user had typed it as their message,
-following all normal rules of this session.
+In the same reply, immediately carry out the improved prompt as if the user had typed it as
+their message, following all normal rules of this session.
 
 **Safety exception:** if the prompt is so ambiguous that running it could cause a destructive or
 irreversible action with an unclear target (deleting, overwriting, force-pushing, sending
-messages), do not run it. Say briefly what is unclear and suggest `/fixprompt` instead.
+messages), do not run it. Say briefly what is unclear and suggest `fixprompt` instead.
