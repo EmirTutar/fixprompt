@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # Install /fixprompt and /fastprompt into ~/.claude/skills
 set -eu
-SRC="$(cd "$(dirname "$0")" && pwd)/skills"
+SRC="$(cd "$(dirname "$0")/.." && pwd)/skills"
 DEST="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
 mkdir -p "$DEST"
 for skill in fixprompt fastprompt; do

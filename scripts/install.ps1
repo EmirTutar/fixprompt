@@ -1,6 +1,7 @@
 # Install /fixprompt and /fastprompt into ~/.claude/skills
 $ErrorActionPreference = "Stop"
-$src = Join-Path $PSScriptRoot "skills"
+$root = Split-Path -Parent $PSScriptRoot
+$src = Join-Path $root "skills"
 $base = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME ".claude" }
 $dest = Join-Path $base "skills"
 New-Item -ItemType Directory -Force -Path $dest | Out-Null

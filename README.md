@@ -41,13 +41,13 @@ Constraints:
 ```bash
 git clone https://github.com/EmirTutar/fixprompt.git
 cd fixprompt
-./install.sh          # macOS / Linux
+./scripts/install.sh          # macOS / Linux
 ```
 
 ```powershell
 git clone https://github.com/EmirTutar/fixprompt.git
 cd fixprompt
-.\install.ps1         # Windows
+.\scripts\install.ps1         # Windows
 ```
 
 The script copies `skills/fixprompt` and `skills/fastprompt` into `~/.claude/skills/`.
@@ -68,11 +68,11 @@ The same skill files work in claude.ai. Build the upload ZIPs (they drop the Cla
 settings from the skill header):
 
 ```bash
-./package-claude-ai.sh      # macOS / Linux
+./scripts/package-claude-ai.sh      # macOS / Linux
 ```
 
 ```powershell
-.\package-claude-ai.ps1     # Windows
+.\scripts\package-claude-ai.ps1     # Windows
 ```
 
 Then upload `dist/fixprompt-claude-ai.zip` and `dist/fastprompt-claude-ai.zip` in claude.ai under
@@ -91,7 +91,7 @@ with the keyword.
 
 ## How it works
 
-See [SPEC.md](SPEC.md) for the full behavior specification. In short, both skills:
+See [docs/SPEC.md](docs/SPEC.md) for the full behavior specification. In short, both skills:
 
 - keep your intent — nothing invented, nothing dropped,
 - order the prompt into Goal · Context · Requirements · Constraints · Output (only what's needed),

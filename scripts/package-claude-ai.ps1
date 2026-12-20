@@ -3,8 +3,9 @@
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$src = Join-Path $PSScriptRoot "skills"
-$dist = Join-Path $PSScriptRoot "dist"
+$root = Split-Path -Parent $PSScriptRoot
+$src = Join-Path $root "skills"
+$dist = Join-Path $root "dist"
 $ccOnly = '^(argument-hint|disable-model-invocation):'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
