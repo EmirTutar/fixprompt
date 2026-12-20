@@ -1,6 +1,6 @@
 # fixprompt
 
-Two [Claude Code](https://claude.com/claude-code) skills that turn messy, rambling or dictated
+Two skills for [Claude Code](https://claude.com/claude-code) and claude.ai that turn messy, rambling or dictated
 prompts into clean, ordered prompts.
 
 Talk or type until your idea is complete — then let Claude put it in order.
@@ -61,6 +61,33 @@ Restart Claude Code (or start a new session) and the commands are available in e
 ```
 
 Plugin skills may be shown with a namespace, e.g. `/fixprompt:fixprompt`.
+
+### Option C — claude.ai chat (web, desktop, mobile)
+
+The same skill files work in claude.ai. Build the upload ZIPs (they drop the Claude-Code-only
+settings from the skill header):
+
+```bash
+./package-claude-ai.sh      # macOS / Linux
+```
+
+```powershell
+.\package-claude-ai.ps1     # Windows
+```
+
+Then upload `dist/fixprompt-claude-ai.zip` and `dist/fastprompt-claude-ai.zip` in claude.ai under
+**Settings → Capabilities → Skills** (code execution must be enabled for skills).
+
+Use it by **starting** your message with the keyword:
+
+```
+fixprompt: ok so I need a cover letter, no wait a short email, to my landlord about the heating…
+fastprompt: summarize this article in 3 bullet points
+```
+
+`fixprompt` answers with the cleaned prompt and the same options as in Claude Code; **Copy**
+points you to the code block's copy button, since the chat has no clipboard access. The skills stay inactive for messages that don't start
+with the keyword.
 
 ## How it works
 

@@ -9,14 +9,15 @@ turned into a clean, ordered, sendable prompt — and decide whether it gets sen
 
 ## Solution
 
-Two Claude Code skills (slash commands):
+Two skills, usable in Claude Code (as slash commands) and in claude.ai chat (keyword-triggered):
 
 | Command        | Use case                      | Asks questions? | Waits for confirmation? |
 |----------------|-------------------------------|-----------------|-------------------------|
 | `/fixprompt`   | Complex or messy ideas        | Yes, if needed  | Yes — always            |
 | `/fastprompt`  | Simple, quick tasks           | No              | No — runs immediately   |
 
-Usage: `/fixprompt <raw text>` or `/fastprompt <raw text>`. The raw text can be any length and any
+Usage: `/fixprompt <raw text>` or `/fastprompt <raw text>` in Claude Code; in claude.ai, start the
+message with `fixprompt` or `fastprompt` (see "claude.ai"). The raw text can be any length and any
 language, typed or dictated.
 
 ## Shared rewriting rules
@@ -58,6 +59,12 @@ Both skills turn the raw input into an improved prompt by:
    - **Copy** — copy the prompt to the clipboard (for use in claude.ai chat or elsewhere)
      and do not execute it.
    - **Cancel** — do nothing.
+
+   When the options are shown with `AskUserQuestion`, attach the **full improved prompt as the
+   `preview` of every option**. The dialog shows only the preview of the focused option and may
+   hide the chat above it, so the prompt must stay readable (and scrollable) whichever option
+   the pointer is on. The free-text "Other" answer counts as an edit request, and the **Edit**
+   option's description says so (type the change under "Other" to skip the follow-up question).
 6. **Execute only on explicit confirmation.** On "Send", treat the improved prompt exactly as if
    the user had typed it as their next message, and carry it out fully.
    Nothing from the raw input is executed before confirmation.
@@ -79,6 +86,28 @@ actions with unclear target), `/fastprompt` stops and recommends `/fixprompt` in
   1. Script: `install.ps1` (Windows) / `install.sh` (macOS, Linux) copies `skills/*` into
      `~/.claude/skills/`, making `/fixprompt` and `/fastprompt` available in every project.
   2. Plugin: `/plugin marketplace add <owner>/fixprompt` then `/plugin install fixprompt`.
+  3. claude.ai: upload the ZIPs built by the packaging script (see "claude.ai").
+
+## claude.ai
+
+There is **one `SKILL.md` per skill** (in `skills/`), used for both Claude Code and claude.ai.
+claude.ai (web, desktop and mobile chat) supports uploaded skills but none of the Claude Code
+command features: no custom slash commands, no `$ARGUMENTS`, no `AskUserQuestion`, no shell or
+clipboard. Claude decides on its own when to load a skill, based on its description. So:
+
+- **Raw prompt.** The skill body does not use `$ARGUMENTS`. In Claude Code the command arguments
+  are appended automatically; in claude.ai the raw prompt is the message text after the keyword.
+- **Trigger in claude.ai.** A skill runs only when the user's message **starts with** its keyword:
+  `fixprompt` or `fastprompt` (case-insensitive, optionally with a leading `/` and/or a trailing
+  `:`). It never runs for messages that merely mention the word or for ordinary prompts.
+  The description says this and stays under 200 characters.
+- **Fallbacks.** Without `AskUserQuestion`, questions and options are a short numbered list /
+  one line of options. Without a shell, **Copy** points to the copy button of the code block
+  instead of writing to the clipboard. Answers like "ja", "go", "send it" count as **Send**.
+- **Packaging.** `package-claude-ai.ps1` / `package-claude-ai.sh` build one ZIP per skill in
+  `dist/` (not committed), each containing `<skill>/SKILL.md`. They remove the Claude-Code-only
+  frontmatter keys (`argument-hint`, `disable-model-invocation`) so claude.ai sees only `name`
+  and `description`. Upload in claude.ai under Settings → Capabilities → Skills.
 
 ## Non-goals
 
@@ -93,3 +122,5 @@ actions with unclear target), `/fastprompt` stops and recommends `/fixprompt` in
 - `/fastprompt <text>` shows the improved prompt and executes it without any question.
 - The improved prompt contains every requirement from the raw input and nothing invented.
 - Both commands work after running the install script, in any project.
+- In claude.ai, `fixprompt <messy text>` behaves like `/fixprompt` (nothing runs before "Send"),
+  and neither skill activates for messages that do not start with its keyword.
